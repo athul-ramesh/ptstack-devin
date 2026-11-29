@@ -156,7 +156,31 @@ test('0.15.42 port keeps a short why, one how pass, and traced playbooks', () =>
 test('plugin manifest is local-only and current release', () => {
   const manifest = JSON.parse(read('.devin-plugin/plugin.json'));
   assert.deepEqual(manifest.platforms, ['local']);
-  assert.equal(manifest.version, '0.13.0');
+  assert.equal(manifest.version, '0.14.0');
+});
+
+test('0.14.0 port ships Lean 4 statechart without dropping TLA+', () => {
+  const skill = read('skills/statechart/SKILL.md');
+  assert.match(skill, /^name: statechart$/m);
+  assert.match(skill, /triggers:\n  - user/);
+  assert.doesNotMatch(skill, /disable-model-invocation/);
+  assert.match(skill, /\/pstack:statechart/);
+  assert.match(skill, /SPEC\.tla \[--config FILE\]/);
+  assert.match(skill, /FILE\.lean THEOREM/);
+  assert.match(skill, /--tactics/);
+  assert.match(skill, /v4\.34\.1/);
+  assert.match(skill, /LEAN_SYSROOT/);
+  assert.match(skill, /Ask before installing/);
+  assert.match(skill, /the Lean chart was not produced/);
+  assert.match(skill, /A TLA\+ run does not need Lean/);
+  assert.match(skill, /Do not claim native Devin CLI inline rendering/);
+  assert.match(read('skills/statechart/references/render.md'), /\.pele \.sorry rect/);
+  assert.match(read('skills/statechart/references/render.md'), /Ask before installation/);
+  assert.match(read('skills/poteto-help/SKILL.md'), /Lean 4/);
+  assert.match(read('skills/poteto-help/references/recipes.md'), /FILE\.lean THEOREM/);
+  assert.match(read('README.md'), /\/pstack:statechart/);
+  assert.match(read('docs/usage-guide.md'), /Lean 4/);
+  assert.match(read('docs/release-notes.md'), /0\.14\.0/);
 });
 
 test('0.13.0 port ships user-only reframe', () => {

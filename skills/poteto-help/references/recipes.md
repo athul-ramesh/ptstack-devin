@@ -73,3 +73,4 @@ The agent names what a top professional would do that you didn't ask for, the ra
 The agent lists the problems a vague description could be, then teaches the expert words for the most likely one, including words from neighboring fields, and checks every link. It rewrites your description and does not do the task. Send the rewrite, or run `/pstack:sharpen` on it.
 
 - `/pstack:statechart check <model.tla> and give me Mermaid text to paste into Obsidian, plus an SVG.`
+- `/pstack:statechart FILE.lean THEOREM and give me the lemma chart, the proof tree, and the audit report. Do not install Lean unless I agree.`

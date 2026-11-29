@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.14.0
+
+- `/pstack:statechart` accepts `FILE.lean THEOREM` and writes `lemmas.mmd`, `proof.mmd`, `report.md`, and `facts.json` for Lean `v4.34.1`. `--view` supplies plain-English labels. `--tactics` puts raw tactic lines in the proof tree. A missing `lean` or `lake` is reported and is not installed until you allow it. `.tla` behavior is unchanged. Live Lean elaboration was not run here. See the [port audit](pstack-0.15.49-port-audit.md).
+
 ## 0.13.0
 
 - Add explicit-user `/pstack:reframe`. It teaches the expert words for what the user is building. When a description could name more than one problem, it lists the two or three it could be, each with the term that names it and the sign that tells it apart, then teaches the words for the most likely one and says why. Citations are checked with `webfetch`. It returns the words and the rewrite and does not do the task. `permissions.deny` blocks `edit`. Native activation remains untested. See the [port audit](pstack-0.15.48-port-audit.md).

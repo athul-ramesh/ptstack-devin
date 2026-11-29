@@ -74,7 +74,7 @@ The default answer is `/pstack:poteto-mode`, which runs most of the others when 
 | Hear the last reply again in plain words | [`/pstack:bro`](../bro/SKILL.md) |
 | Give agents a scripted way to drive the app and prove behavior | [`/pstack:create-verification-skill`](../create-verification-skill/SKILL.md) |
 | Bring a verification skill and its feature map back in line with the app | [`/pstack:maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
-| Check a TLA+ model and show bug paths as a chart | [`/pstack:statechart`](../statechart/SKILL.md) |
+| Check a TLA+ model or a Lean 4 proof and show bug paths or unproven gaps as a chart | [`/pstack:statechart`](../statechart/SKILL.md) |
 | Formally verify a race, invariant, or other property that tests rarely reach | [`/pstack:create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`/pstack:maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
 | Vet a performance number before reporting or acting on it | [`/pstack:benchmark-checklist`](../benchmark-checklist/SKILL.md) |
@@ -115,7 +115,7 @@ Port boundaries:
 - `/create-skill` and `/make-bot-ui` are not shipped here. Use the skill-authoring playbook for skill work. When no project verify skill exists, route UI proof to `/pstack:control-ui` and CLI or TUI proof to `/pstack:control-cli`.
 - Devin's `/loop <prompt>` is an interactive command that auto-reviews a diff. It is not an agent-callable timer or unattended scheduler.
 - There is no Orchestrate playbook. A standing program routes to `/pstack:figure-it-out`. If the slash menu shows `/orchestrate`, another plugin provides it.
-- `/pstack:statechart` checks TLA+ models and returns Mermaid text and SVG files. Native CLI inline rendering is untested. `/ketchup-video` remains unshipped. Formal verification skills bundle no verifier; the agent confirms the tool runs on this machine and asks before installing one.
+- `/pstack:statechart` checks TLA+ models and Lean 4 proofs and returns Mermaid text and SVG files. Lean needs `v4.34.1` on the machine. A missing toolchain is reported and is not installed until you allow it. A `.tla` run does not need Lean. Native CLI inline rendering is untested. `/ketchup-video` remains unshipped. Formal verification skills bundle no verifier; the agent confirms the tool runs on this machine and asks before installing one.
 
 ## Playbooks and principles
 

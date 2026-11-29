@@ -92,6 +92,6 @@ Verification skills must launch a usable app from an empty data directory. Inclu
 
 ## Statecharts
 
-Invoke [`/pstack:statechart`](../skills/statechart/SKILL.md) to check a TLA+ model and show the paths that break its rules. The skill returns Mermaid text, a report, and SVG output through Pele. Paste the complete Mermaid code block into Obsidian, or embed the SVG to preserve Pele styling. Native Devin CLI inline rendering is untested.
+Invoke [`/pstack:statechart`](../skills/statechart/SKILL.md) to check a TLA+ model and show the paths that break its rules, or to draw a Lean 4 theorem as a lemma chart and a proof tree. The skill returns Mermaid text, a report, and SVG output through Pele. Paste the complete Mermaid code block into Obsidian, or embed the SVG to preserve Pele styling. Native Devin CLI inline rendering is untested.
 
-The checker needs a supported TypeScript runtime, TLC, and Java. It can use an existing TLC jar through `TLA2TOOLS`, or install TLC and Java through mise after authorization. Renderer installation also requires authorization. See the [statechart port audit](statechart-port-audit.md) for source and verification limits.
+A TLA+ check needs a supported TypeScript runtime, TLC, and Java. It can use an existing TLC jar through `TLA2TOOLS`, or install TLC and Java through mise after authorization. A Lean check needs Lean `v4.34.1` (`lean` and `lake`), from elan or `LEAN_SYSROOT`. The command can download that pin with mise after authorization. If Lean is missing and you do not authorize an install, the skill reports that and leaves the TLA+ command available. Renderer installation also requires authorization. See the [statechart port audit](statechart-port-audit.md) and the [0.15.49 port audit](pstack-0.15.49-port-audit.md).

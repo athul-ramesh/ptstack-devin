@@ -22,6 +22,10 @@ The 0.2.0 release was verified against Devin CLI 3000.11.3 (9c803229faa4), local
 
 Avoid installing two copies with the same plugin name. Devin may source-qualify inventory names while loading skills from an older copy; verify the path returned by the skill tool.
 
+## Using 0.14.0
+
+`/pstack:statechart` now also accepts `FILE.lean THEOREM`. It writes a lemma dependency chart, a proof tree, and an audit report for Lean `v4.34.1`. `--view` supplies plain-English labels. `--tactics` puts raw tactic lines back in the proof tree. A missing `lean` or `lake` stops with that requirement and does not install until you allow it. A `.tla` run is unchanged and does not need Lean. See the [0.15.49 port audit](docs/pstack-0.15.49-port-audit.md).
+
 ## Using 0.13.0
 
 Invoke [`/pstack:reframe`](skills/reframe/SKILL.md) when you can't name what you're building, so you can't ask an agent for it clearly. It starts from your files and your own words. If those words could describe more than one problem, it lists the two or three it could be, with the term that names each and the sign that tells them apart, then teaches the words for the most likely one and says why. It then gives 8 to 12 expert terms, ranked by how much each would change what you build. Each term is tied to the part of your description it names and to a real project whose link it checked with `webfetch`. It borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, and rewrites your description with the new words. It does not do the task. It runs only when you type `/pstack:reframe`. Send the rewrite yourself, or run `/pstack:sharpen` on it.
@@ -87,6 +91,6 @@ They cover relative reference resolution, the principle catalog, registered prof
 
 ## Statecharts
 
-Invoke [`/pstack:statechart`](skills/statechart/SKILL.md) to check a TLA+ model and show the paths that break its rules. The skill returns Mermaid text, a report, and SVG output through Pele. Paste the complete Mermaid code block into Obsidian, or embed the SVG to preserve Pele styling. Native Devin CLI inline rendering is untested.
+Invoke [`/pstack:statechart`](skills/statechart/SKILL.md) to check a TLA+ model and show the paths that break its rules, or to draw a Lean 4 theorem as a lemma chart and a proof tree. The skill returns Mermaid text, a report, and SVG output through Pele. Paste the complete Mermaid code block into Obsidian, or embed the SVG to preserve Pele styling. Native Devin CLI inline rendering is untested.
 
-The checker needs a supported TypeScript runtime, TLC, and Java. It can use an existing TLC jar through `TLA2TOOLS`, or install TLC and Java through mise after authorization. Renderer installation also requires authorization. See the [statechart port audit](docs/statechart-port-audit.md) for source and verification limits.
+A TLA+ check needs a supported TypeScript runtime, TLC, and Java. It can use an existing TLC jar through `TLA2TOOLS`, or install TLC and Java through mise after authorization. A Lean check needs Lean `v4.34.1` (`lean` and `lake`), from elan or `LEAN_SYSROOT`. The command can download that pin with mise after authorization. If Lean is missing and you do not authorize an install, the skill reports that and leaves the TLA+ command available. Renderer installation also requires authorization. See the [statechart port audit](docs/statechart-port-audit.md) and the [0.15.49 port audit](docs/pstack-0.15.49-port-audit.md).

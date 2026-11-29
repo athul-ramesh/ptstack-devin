@@ -1,15 +1,23 @@
 ---
 name: statechart
-description: "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /pstack:statechart, or to show a bug as a path through states."
+description: "Check a TLA+ model or a Lean 4 proof and draw it as Mermaid. For TLA+, checks rules with TLC and shows the shortest path to each state that breaks a rule. For Lean 4, draws lemma dependencies and proof trees in plain English, flagging unproven gaps, failing steps, native code, and custom axioms. Use for /pstack:statechart, or to show a bug as a path through states."
 triggers:
   - user
 ---
 
 # Statechart
 
-The chart shows how a system moves between states, in the words of the person who reads it. That person, the reader, decides whether the behavior is right.
+The chart shows how a TLA+ system moves between states, or how a Lean 4 theorem is proved, in the words of the person who reads it. That person, the reader, decides whether the behavior or the proof is right.
 
 ## Run
+
+`scripts/statechart.ts` is TypeScript, so run it with a runtime that can execute TypeScript. `scripts/statechart` is a POSIX shell script that picks Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later.
+
+Resolve `<skill dir>` from the path returned by the skill tool. Use `exec` in the foreground so command approval can be requested.
+
+The command chooses TLA+ or Lean from the first file argument. `--config` is TLA+ only and exits 2 on a `.lean` file. `--tactics` is Lean only and exits 2 on a `.tla` file.
+
+### TLA+ models
 
 Work in a scratch folder outside the repo. Write a TLA+ spec and its config. Then run:
 
@@ -17,11 +25,26 @@ Work in a scratch folder outside the repo. Write a TLA+ spec and its config. The
 <skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 ```
 
-`scripts/statechart.ts` is TypeScript, so run it with a runtime that can execute TypeScript. `scripts/statechart` is a POSIX shell script that picks one. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later.
+Before a TLA+ run, check for a supported runtime: Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. The checker also needs TLC and Java 11 or later. If already installed, set `TLA2TOOLS` to the absolute path of `tla2tools.jar` and optionally `JAVA` to the Java executable. Otherwise the command uses mise to install pinned TLC 1.7.4 and Java Temurin 25, which needs network access. Ask before installing a missing toolchain unless the user already authorized it. If mise is missing, report that prerequisite. Never describe a check that could not run as a pass. A TLA+ run does not need Lean.
 
-Resolve `<skill dir>` from the path returned by the skill tool. Use `exec` in the foreground so command approval can be requested.
+### Lean 4 proofs
 
-Before running, check for a supported runtime: Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. The checker also needs TLC and Java 11 or later. If already installed, set `TLA2TOOLS` to the absolute path of `tla2tools.jar` and optionally `JAVA` to the Java executable. Otherwise the command uses mise to install pinned TLC 1.7.4 and Java Temurin 25, which needs network access. Ask before installing a missing toolchain unless the user already authorized it. If mise is missing, report that prerequisite. Never describe a check that could not run as a pass.
+Run against a `.lean` file whose package pins Lean `v4.34.1`, or a standalone `.lean` file with no `lean-toolchain`:
+
+```sh
+<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
+```
+
+- `THEOREM` is a full declaration name or a unique dotted suffix in `FILE.lean`. Unsafe declarations and definitions that are not theorems exit 2.
+- Pass `--out` to a new or empty scratch folder. Without `--out`, the output goes to `<short-theorem>-proof` beside `FILE.lean`.
+- `--view FILE` applies a plain-English view module to `lemmas.mmd` and `proof.mmd`.
+- `--tactics` puts raw Lean tactic lines back inside `proof.mmd` boxes. Without it, boxes show claims, new local assumptions, invoked lemmas, and proof outcomes. `report.md` keeps the full hypotheses and tactic scripts either way.
+
+Before a Lean run, check for `lean` and `lake` that both report `v4.34.1`, or set `LEAN_SYSROOT` to a directory whose `bin/lean` and `bin/lake` report that version. Lookup order in the command is `LEAN_SYSROOT`, then `lean` and `lake` on `PATH`, then a pinned mise download of Lean `v4.34.1`. That download covers Linux and macOS. On Windows, install Lean `v4.34.1` and set `LEAN_SYSROOT`, or put `lean` and `lake` on `PATH`. A `lean-toolchain` pin other than `v4.34.1` exits 2. A binary that reports any other version exits 2.
+
+If `lean` or `lake` is missing, do not run the command yet. Tell the reader the Lean chart was not produced. Statechart needs Lean `v4.34.1` (`lean` and `lake`), from [elan](https://github.com/leanprover/elan) or from `LEAN_SYSROOT`. Ask before installing. When `mise` is already installed, running the command downloads that pinned release, the same way a missing TLC install does. If the reader declines, stop. The TLA+ command stays available.
+
+`lake setup-file` writes a `.lake/` directory in the package and can create `lake-manifest.json` when the package has none. Copy the package into the scratch folder before the run so the checkout stays clean. If a write outside the workspace is denied, use a scratch folder inside the workspace and say so. Never describe a Lean chart that did not run as a pass.
 
 ## Write the spec
 
@@ -72,9 +95,37 @@ Aim for about 20 arrows or fewer, because a busier chart is hard to read. First 
 - The command checks the rules with TLC on the config as written, with one worker. When a rule breaks, the command removes that rule and runs TLC again, until no rule breaks. After the first break, each run stops at 100,000 distinct states, so that a large model does not run without end. When a run reaches that bound or stops on an error, the report lists the rules that it did not check under "Rules not checked", and the chart does not mark them. A rule that is not checked can hold or break. To check it, remove the rules that break from the config, or make the model smaller. The bound adds a module that changes TLC's order of the variables, so for a property TLC can find a different counterexample than a run without the bound.
 - `tlc.out` is what TLC printed on the config as written. When the chart does not show the bug path of a rule that breaks, `tlc-RULE.out` is what TLC printed for the run that found it. When TLC repeats its first warning, plain TLC prints it twice, but `tlc.out` shows it once, because TLC leaves the second copy out of the output that this command reads. That happens only when Java runs with `-XX:+UseParallelGC`, since otherwise TLC's first warning is its advice to pass that flag, which it prints once.
 
+## Lean 4 workflow
+
+One command elaborates `FILE.lean` once and writes up to four files into `--out`:
+
+- `lemmas.mmd` is the theorem dependency flowchart (`flowchart TD`), capped at 60 nodes. By default, each lemma leads with its docstring summary, clipped on word or clause boundaries, above its short name. The legend says `Arrows mean uses`. Solid edges cross compiler auxiliaries only. Dotted `via def` edges cross user definitions, opaques, or inductives. Thick edges trace the shortest unproven paths.
+- `proof.mmd` is the proof tree (`flowchart TD`), written when the theorem has tactic steps and capped at 40 blocks. By default, boxes omit type and binder preambles and omit raw tactic scripts. They translate standard Lean case tags (`mp`, `mpr`, `inl`, `inr`, `zero`, `succ`, `nil`, `cons`, `true`, `false`) into plain English, strip repeated parent prefixes such as `mp.` from nested splits, and show claims, new local assumptions, invoked lemmas, and outcomes (`Proven`, `Unproven gap (sorry)`, `Failing step`, `Depends on unproven gap`). Pass `--tactics` to show raw tactic lines inside boxes.
+- `report.md` is the audit verdict, shortest unproven paths, full axiom list, untruncated hypotheses, goals, tactic scripts per block, lemma statements, and Lean diagnostics scoped to the target theorem.
+- `facts.json` is versioned JSON (`format: 1`) written by `scripts/lean/Extract.lean`.
+
+For a reader who is not a Lean author, lead with `lemmas.mmd` and treat `proof.mmd` as an optional drill-down. Put plain-English titles, claim summaries, group names, and branch descriptions in a `--view FILE` module:
+
+- `title` is a string, or `{ lemmas?: string, proof?: string }`.
+- `lemma(info)` returns a plain-English string, `{ label, group?, hide? }`, `null` to hide a clean low-level lemma, or `undefined`.
+- `group(info)` returns a plain-English subgraph title, `null`, or `undefined`.
+- `branch(info)` returns a plain-English string or `{ label, detail? }` for a proof-tree node. `info` carries stable `id` (`"root"`, `"root.0"`, and so on), `goal`, `newHyps`, `tactics`, `lemmas`, `status`, `caseTag`, `rawCaseTag`, `depth`, `isRoot`, `isLeaf`, and `times`. When `times > 1` folds branches with different goals, `info.goal` is `""` and `info.newHyps` is empty.
+- `caseLabel(tag, info)` returns a plain-English edge label for a split branch, or `undefined`.
+
+The compiler enforces these limits. A view cannot hide the target theorem, any node with `sorry`, any node with a failing step, any custom axiom, any native computation node, or any lemma that depends on an unproven gap or axiom. Trying to hide one exits 2. A view cannot change trust classes or turn an unproven branch green. Status classes, red or amber shapes, thick edges, and trust badges always come from Lean facts. When a view hides a clean supporting lemma, the compiler bridges transitive dependency edges across it, keeps every axiom so the drawn set still matches `Lean.collectAxioms`, and notes the hidden count in the chart legend and in `report.md`. Say in the hand-off which supporting lemmas the view hides.
+
+Exit codes for a Lean run:
+
+- Exit `0` means a closed proof resting on `propext`, `Classical.choice`, and `Quot.sound` at most.
+- Exit `1` means an audit finding: `sorry`, a failing step in the target theorem, an open goal, unchecked native code such as `native_decide` or `Lean.ofReduceBool`, or a custom axiom.
+- Exit `2` means invalid arguments, a bad `--view` export or a soundness violation, an unsupported Lean pin, a `module` header, a missing or ambiguous theorem, or a hard invariant failure.
+- Exit `130` or `143` means `SIGINT` or `SIGTERM` stopped the run, killed the worker process group, and wrote nothing.
+
+Lean charts explain a proof. They do not replace a standalone build or an axiom check outside this command.
+
 ## Show the chart
 
-Show `chart.mmd` to the user as a `mermaid` code block. The chart has a budget of 500 states, counted by TLC on the config as written. Above that, the chart draws only the paths to the rules that break, and when no rule breaks, the command writes no `chart.mmd`. It still checks each rule, and the report gives the state count and each bug path. To see the whole graph, make the model smaller.
+Show `chart.mmd` for TLA+, or `lemmas.mmd` and `proof.mmd` for Lean 4, to the user as `mermaid` code blocks. For a reader who is not a Lean author, lead with `lemmas.mmd`. For TLA+, the chart has a budget of 500 states, counted by TLC on the config as written. Above that, the chart draws only the paths to the rules that break, and when no rule breaks, the command writes no `chart.mmd`. It still checks each rule, and the report gives the state count and each bug path. To see the whole graph, make the model smaller.
 
 Give the complete fenced Mermaid text even when the terminal cannot render it. The user can paste it into Obsidian, which renders Mermaid. Pele-specific styling can differ there; embedding the SVG preserves its appearance. Do not claim native Devin CLI inline rendering.
 
@@ -82,6 +133,6 @@ Render charts with Pele. When the user asks for an image, or a chart is too larg
 
 ## Hand off
 
-Give each chart and its Mermaid text to the person who must decide. Add one line for each bug: the rule, the reader's sentence for that rule, and the path as the report numbers it. Say what the model leaves out. Give the command that makes the files again, with a new `--out` folder.
+Give each chart and its Mermaid text to the person who must decide. For TLA+, add one line for each bug: the rule, the reader's sentence for that rule, and the path as the report numbers it. Say what the model leaves out. For Lean 4, lead with the plain-English lemma chart, include `proof.mmd` as an optional drill-down, list each unproven path and the exit verdict from `report.md`, and note any supporting lemmas hidden by `--view`. Give the command that makes the files again, with a new `--out` folder.
 
-When the model describes code, replay each bug path against the real code, as a test or a live repro, one step for each action. If a bug does not occur, think that the model is wrong until you show that it is not.
+When a TLA+ model describes code, replay each bug path against the real code, as a test or a live repro, one step for each action. If a bug does not occur, think that the model is wrong until you show that it is not.
