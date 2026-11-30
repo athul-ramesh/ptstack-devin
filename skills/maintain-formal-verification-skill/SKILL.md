@@ -58,4 +58,4 @@ Say outright which failures were drift in the verification and which were bugs i
 
 Keep the verification updates in a change of their own, separate from any product fix. Stop at merge-ready. Do not commit, push, or open a PR unless the user asks.
 
-For TLA+ models, use [`/pstack:statechart`](../statechart/SKILL.md) to explain results as a chart and bug paths. Keep the model bounds, report unchecked rules, and replay each bug path against the real code.
+For TLA+ models, use [`/pstack:statechart`](../statechart/SKILL.md) to explain results as a chart and bug paths. Keep the model bounds, report unchecked rules, and replay each bug path against the real code. For a Lean 4 theorem, the same skill draws lemma dependencies and the proof tree and flags unproven gaps. It needs Lean `v4.34.1` and asks before installing it.
