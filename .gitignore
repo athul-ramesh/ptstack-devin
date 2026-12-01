@@ -1,2 +1,6 @@
 docs/harness-qa/
 docs/devin-harness-qa-plan.md
+__pycache__/
+*.py[cod]
+.pstack/
+checkpoint-harness.md

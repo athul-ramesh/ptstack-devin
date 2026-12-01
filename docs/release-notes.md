@@ -1,5 +1,14 @@
 # Release notes
 
+## Local harness levers
+
+- Add root `scripts/local_sessions.py`, `scripts/probe_devin_local.py`, and `scripts/validate_plugin.py` as the canonical local harness. Recall exposes symlinks under `skills/recall/scripts/`.
+- Extend `evidence-source.md` and recall with `local-session-db` session bodies via read-only schema probing.
+- Document the writer isolation ladder (worktree, seatbelt, Docker) in delegation and [`harness/local.md`](harness/local.md).
+- CI runs `compileall`, Python unit tests, `validate_plugin.py`, and `node --test tests/*.test.mjs`.
+- Normalize cross-skill path references to sibling-relative `../` form so the validator passes in every install layout.
+- Live Devin CLI verification on `3000.15.14`: validate PASS, probe authenticated + schema-probed, sessions schema-probed, recall skill names `local-session-db`. Details in [`harness/local.md`](harness/local.md).
+
 ## 0.14.0
 
 - `/pstack:statechart` accepts `FILE.lean THEOREM` and writes `lemmas.mmd`, `proof.mmd`, `report.md`, and `facts.json` for Lean `v4.34.1`. `--view` supplies plain-English labels. `--tactics` puts raw tactic lines in the proof tree. A missing `lean` or `lake` is reported and is not installed until you allow it. `.tla` behavior is unchanged. Live Lean elaboration was not run here. See the [port audit](pstack-0.15.49-port-audit.md).

@@ -39,7 +39,7 @@ Write each entry the way you'd tell a teammate what you did. Plain words, concre
 Use the helper so rows stay well-formed.
 
 ```
-exec skills/show-me-your-work/scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>
+exec ./scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>
 ```
 
 It stamps `ts`, writes the header on first use, strips stray tabs and newlines, and prefixes any cell starting with `=`, `+`, `-`, or `@` with a single quote so a reviewer opening the log in a spreadsheet doesn't trigger formula execution. A bare `printf` appending a row works too, but mind those same bytes if cells come from generated or user-supplied text.
@@ -58,7 +58,7 @@ Commit it only when the work is ambitious enough that a reviewer needs the trail
 
 - One row is one decision or checkpoint. If it doesn't fit on one line, the decision isn't crisp yet.
 - Append-only. Never edit or delete history.
-- Prefer evidence produced by committed scripts over hand-made one-offs, so a reviewer can re-run it (`skills/principle-encode-lessons-in-structure/SKILL.md`).
+- Prefer evidence produced by committed scripts over hand-made one-offs, so a reviewer can re-run it (`../principle-encode-lessons-in-structure/SKILL.md`).
 
 ## Audit the log against session evidence
 

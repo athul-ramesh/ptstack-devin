@@ -7,6 +7,6 @@
 3. Test cases if structural. Skip if subjective.
 4. Stop at merge-ready. Do not open a PR unless the user asks. When they ask, `playbooks/opening-a-pr.md`.
 
-When in doubt, delete. Prose earns its keep by changing a decision. Tell it to do the thing and skip the reason. Explain only when the rule is confusing without one. Match tone to scope. Point at structural sources. Hardcoded details go stale (`skills/principle-encode-lessons-in-structure/SKILL.md`). Delegate to other skills by path. Do not restate.
+When in doubt, delete. Prose earns its keep by changing a decision. Tell it to do the thing and skip the reason. Explain only when the rule is confusing without one. Match tone to scope. Point at structural sources. Hardcoded details go stale (`../../principle-encode-lessons-in-structure/SKILL.md`). Delegate to other skills by path. Do not restate.
 
 **Reply:** summary of the skill, key design decisions, validation notes.
