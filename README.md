@@ -18,6 +18,8 @@ Pause and resume do not create delivery authority. An ordinary pause records eac
 
 Shipped behavior is in [`docs/release-notes.md`](docs/release-notes.md).
 
+Local harness setup, session recall, isolation, and troubleshooting live in [`docs/harness/local.md`](docs/harness/local.md).
+
 The 0.2.0 release was verified against Devin CLI 3000.11.3 (9c803229faa4), local CLI on macOS. Historical native observations are in [port verification](docs/port-verification.md). Native activation of 0.5.0 remains untested. See the latest port audit for evidence limits.
 
 Avoid installing two copies with the same plugin name. Devin may source-qualify inventory names while loading skills from an older copy; verify the path returned by the skill tool.

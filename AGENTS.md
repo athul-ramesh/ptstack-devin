@@ -20,3 +20,26 @@ User and repository instructions take precedence over this default.
 - Invoke sibling skills as /<skill> or the plugin form /pstack:<skill>.
 - Drop Cursor `/loop`, Graphite, cloud VM swarms, and AskUserQuestion unless rewritten to Devin. Devin `/loop <prompt>` is an interactive CLI command that runs a prompt then auto-reviews the diff in a loop. It is not Cursor's autonomous "run until X" and is not an agent-callable timer.
 - State each capability as documented, locally observed, unavailable, or untested. Do not infer runtime behavior from structure.
+
+## Local contracts
+
+| Rule | Enforced by |
+| --- | --- |
+| `platforms: ["local"]` only | `python3 scripts/validate_plugin.py` |
+| Agents live at `agents/*/AGENT.md` with Devin model pins | `python3 scripts/validate_plugin.py` |
+| Skills reachable (no `disable-model-invocation`) | `python3 scripts/validate_plugin.py` |
+| Script references resolve to repo `scripts/` or skill symlinks | `python3 scripts/validate_plugin.py` |
+| Cross-skill paths use sibling-relative `../` form | `python3 scripts/validate_plugin.py` |
+| Cut playbooks (`shipping`, `autopilot-full`, `autopilot-stack`) stay absent | `python3 scripts/validate_plugin.py` |
+| Local session DB stays read-only | `scripts/local_sessions.py` (SQLite URI `mode=ro`) |
+| Port and delegation contracts | `node --test tests/*.test.mjs` |
+| Python harness behavior | `python3 -m unittest discover -s tests -v` |
+
+Verify before merge:
+
+```bash
+python3 -m compileall -q scripts tests
+python3 -m unittest discover -s tests -v
+python3 scripts/validate_plugin.py
+node --test tests/*.test.mjs
+```

@@ -4,7 +4,7 @@ Tagged source for recall, what-did-i-get-done, get-pr-comments, and any brief th
 
 ```
 EvidenceSource
-  kind        this-conversation | devin-export | session-index | durable-state | git-history | pr | issue | unavailable
+  kind        this-conversation | local-session-db | devin-export | session-index | durable-state | git-history | pr | issue | unavailable
   locator     export path, session id, store path, sha range, PR number, or ticket id. Empty when kind is this-conversation.
   category    git | session | pr | issue | docs | chat | errors | other. Required when kind is unavailable.
   reason      why this category is missing. Required when kind is unavailable.
@@ -21,8 +21,9 @@ Devin does not expose a private per-project transcript directory this plugin can
 Session message bodies come from, in order:
 
 1. This conversation. Kind `this-conversation`.
-2. An export path the user named. `devin --export` writes jsonl. `read` that file. Kind `devin-export`.
-3. `exec` `devin list --format json` for session ids in this directory. Kind `session-index`. An id is not a transcript. Do not treat it as message bodies.
+2. Local Desktop history when the schema probe succeeds. Run `python3 scripts/local_sessions.py schema` from the plugin root, or use the symlink at `../recall/scripts/local_sessions.py` from this file's directory. Only mine search or get output when `schema_status` is `schema-probed`. Never write the database. Kind `local-session-db`, locator the session id or search query.
+3. An export path the user named. `devin --export` writes jsonl. `read` that file. Kind `devin-export`.
+4. `exec` `devin list --format json` for session ids in this directory. Kind `session-index`. An id is not a transcript. Do not treat it as message bodies.
 
 ## Durable state
 

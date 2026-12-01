@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, readdirSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -157,6 +157,17 @@ test('plugin manifest is local-only and current release', () => {
   const manifest = JSON.parse(read('.devin-plugin/plugin.json'));
   assert.deepEqual(manifest.platforms, ['local']);
   assert.equal(manifest.version, '0.14.0');
+});
+
+test('evidence source documents local-session-db and probe scripts exist', () => {
+  const evidence = read('skills/poteto-mode/references/evidence-source.md');
+  assert.match(evidence, /local-session-db/);
+  assert.match(evidence, /this-conversation.*local-session-db.*devin-export.*session-index/s);
+  assert.match(evidence, /local_sessions\.py/);
+  assert.match(evidence, /Never write the database|never write the database/i);
+  for (const script of ['scripts/local_sessions.py', 'scripts/probe_devin_local.py', 'scripts/validate_plugin.py']) {
+    assert.ok(existsSync(join(root, script)), script);
+  }
 });
 
 test('0.14.0 port ships Lean 4 statechart without dropping TLA+', () => {
