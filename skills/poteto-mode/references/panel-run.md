@@ -28,7 +28,7 @@ as configured. Investigation, critique, judging, and review perspectives keep th
 configured `pstack:panel-*` profile. Preserve the panel's required perspective count.
 Every implementation brief follows the single-source procedure in
 [`delegation.md`](delegation.md) and includes the complete contract from the absolute
-`skills/poteto-mode/references/implementation-worker.md` path resolved by the root.
+`../references/implementation-worker.md` path resolved by the root.
 
 ## Resolve
 

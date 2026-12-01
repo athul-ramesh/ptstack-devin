@@ -21,12 +21,12 @@ Read [`../poteto-mode/references/delivery-capability.md`](../poteto-mode/referen
 
 1. Fetch PR state.
 
-   Resolve PluginRoot from the Source line of `devin plugins info pstack`. The watcher is `$PluginRoot/skills/poteto-mode/scripts/watch-pr/watch-pr`. It needs Bun on PATH.
+   Resolve PluginRoot from the Source line of `devin plugins info pstack`. The watcher is `$PluginRoot/../poteto-mode/scripts/watch-pr/watch-pr`. It needs Bun on PATH.
 
    For a one-shot status pass, `exec` the watcher with `--status-only`:
 
    ```
-   exec "$PluginRoot/skills/poteto-mode/scripts/watch-pr/watch-pr" --pr <number> --status-only
+   exec "$PluginRoot/../poteto-mode/scripts/watch-pr/watch-pr" --pr <number> --status-only
    ```
 
    When Bun or the watcher is unavailable, fall back to:

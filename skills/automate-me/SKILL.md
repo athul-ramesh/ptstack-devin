@@ -62,11 +62,11 @@ Group the combined signals into sections. Common ones (use only what applies):
 - **Process.** Git worktrees, commits, PRs, review/merge tooling.
 - **Skills.** Skill-authoring habits, fix-the-skill-first, proposing new skills.
 
-`skills/poteto-mode/SKILL.md` shows the shape. Read it for granularity. Don't copy its content. The user's rules are not the same as poteto-mode's.
+`../poteto-mode/SKILL.md` shows the shape. Read it for granularity. Don't copy its content. The user's rules are not the same as poteto-mode's.
 
 ### 4. Draft the skill
 
-Follow `skills/poteto-mode/playbooks/authoring-a-skill.md`. Placement:
+Follow `../poteto-mode/playbooks/authoring-a-skill.md`. Placement:
 
 - Path. Preserve an existing mode skill's category. For a new mode, use `.devin/skills/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle. Otherwise default to `.devin/skills/<handle>-mode/SKILL.md` in the project. Use `$HOME/.config/devin/skills/<handle>-mode/` only when the user prefers a personal skill outside the repo.
 - Handle. The user's first name or chosen identifier.
@@ -103,6 +103,6 @@ A `-mode` skill is subjective output. A test/iterate benchmark loop isn't useful
 
 ## Reference files
 
-- `skills/poteto-mode/SKILL.md`. Example of the output shape.
+- `../poteto-mode/SKILL.md`. Example of the output shape.
 - `/pstack:unslop`. Prose discipline for every line.
-- `skills/poteto-mode/playbooks/authoring-a-skill.md`. Skill authoring process.
+- `../poteto-mode/playbooks/authoring-a-skill.md`. Skill authoring process.

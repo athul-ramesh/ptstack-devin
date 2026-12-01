@@ -201,9 +201,9 @@ describe("poteto core completion contract", () => {
       "utf8",
     );
     const catalogued = new Set(
-      [...catalog.matchAll(/`skills\/(principle-[a-z0-9-]+)\/SKILL\.md`/g)].map(
-        ([, name]) => name,
-      ),
+      [
+        ...catalog.matchAll(/`(?:skills\/|\.\.\/\.\.\/)(principle-[a-z0-9-]+)\/SKILL\.md`/g),
+      ].map(([, name]) => name),
     );
     const shipped = readdirSync(skillsRoot, { withFileTypes: true })
       .filter((entry) => entry.isDirectory() && entry.name.startsWith("principle-"))

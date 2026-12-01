@@ -32,7 +32,7 @@ One writer per file. Readers aggregate at read time.
 |---|---|---|
 | `objective.txt` | init | First write wins. Same text is a no-op. |
 | `units.tsv` | parent or coordinator | Keyed by `id`. Identical fields are a no-op. |
-| `decisions.tsv` | `skills/show-me-your-work/scripts/log.sh` | Append only. Never edit a prior row. |
+| `decisions.tsv` | `../../show-me-your-work/scripts/log.sh` | Append only. Never edit a prior row. |
 | `resume.md` | pause-safely | Replace on each pause. |
 | `status.md` | `program-state.sh status` | Derived from `units.tsv`. Do not hand-edit. |
 
@@ -41,10 +41,10 @@ One writer per file. Readers aggregate at read time.
 ## Scripts
 
 ```
-exec skills/poteto-mode/scripts/program-state.sh init <dir> <objective>
-exec skills/poteto-mode/scripts/program-state.sh set <dir> <id> <owner> <state> <deps> <evidence> <head>
-exec skills/poteto-mode/scripts/program-state.sh status <dir>
-exec skills/show-me-your-work/scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>
+exec ../scripts/program-state.sh init <dir> <objective>
+exec ../scripts/program-state.sh set <dir> <id> <owner> <state> <deps> <evidence> <head>
+exec ../scripts/program-state.sh status <dir>
+exec ../../show-me-your-work/scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>
 ```
 
 ## Wake
