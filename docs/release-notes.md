@@ -7,6 +7,7 @@
 - Document the writer isolation ladder (worktree, seatbelt, Docker) in delegation and [`harness/local.md`](harness/local.md).
 - CI runs `compileall`, Python unit tests, `validate_plugin.py`, and `node --test tests/*.test.mjs`.
 - Normalize cross-skill path references to sibling-relative `../` form so the validator passes in every install layout.
+- Live Devin CLI verification on `3000.15.14`: validate PASS, probe authenticated + schema-probed, sessions schema-probed, recall skill names `local-session-db`. Details in [`harness/local.md`](harness/local.md).
 
 ## 0.14.0
 

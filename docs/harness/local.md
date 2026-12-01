@@ -69,3 +69,16 @@ node --test tests/*.test.mjs
 ```
 
 CI runs the same checks on every push and pull request.
+
+## Live Devin CLI verification
+
+Observed on Devin CLI `3000.15.14` against this checkout after `devin plugins install --local -y .`:
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| `python3 scripts/validate_plugin.py` | PASS | `validate_plugin: PASS` inside a Devin session |
+| `python3 scripts/probe_devin_local.py --json` | PASS | `schema_version` 1, CLI auth `authenticated`, sessions DB `schema-probed` |
+| `python3 scripts/local_sessions.py schema` | PASS | `schema-probed` on `~/.local/share/devin/cli/sessions.db` |
+| `/pstack:recall` skill text | PASS | names `local-session-db` and `local_sessions.py` |
+
+`accept-edits` alone rejected `exec` for these scripts in a non-interactive headless run. The live pass used a permission mode that could approve `exec`. Docker stayed `unavailable` on this host; the isolation ladder still documents the Docker step when Docker is present.
