@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.15.0
+
+- Add explicit-user `/pstack:no-prose`. It audits agent-facing prose, encodes enforceable claims as types, lints, or tests, and prunes survivors with a pre-registered blinded ablation. The Eval playbook now sizes the design to the change, freezes rules before the run, and ends in promote, trim, or reject. Devin has no `agent-transcripts/` directory, so the file-open audit uses this conversation or a named `devin --export` jsonl and is otherwise unsupported. The judge stays on the shipped cross-judge pool. No Gemini seat. Native activation remains untested. See the [port audit](pstack-0.15.51-port-audit.md).
+
 ## 0.14.0
 
 - `/pstack:statechart` accepts `FILE.lean THEOREM` and writes `lemmas.mmd`, `proof.mmd`, `report.md`, and `facts.json` for Lean `v4.34.1`. `--view` supplies plain-English labels. `--tactics` puts raw tactic lines in the proof tree. A missing `lean` or `lake` is reported and is not installed until you allow it. `.tla` behavior is unchanged. Live Lean elaboration was not run here. See the [port audit](pstack-0.15.49-port-audit.md).
@@ -67,7 +71,7 @@ Plugin 0.2.0 was verified on local Devin CLI 3000.11.3 (9c803229faa4). Earlier 3
 
 ## Shipped
 
-44 public skills under `/pstack:<name>`. 24 `principle-*` leaves, model-triggered. 19 poteto-mode playbooks. Profiles `pstack:poteto-agent`, `pstack:poteto-agent-{swe,opus,sonnet,codex,terra}`, `pstack:comment-sicko`, and `pstack:panel-{swe,opus,sonnet,codex,terra}`.
+45 public skills under `/pstack:<name>`. 24 `principle-*` leaves, model-triggered. 19 poteto-mode playbooks. Profiles `pstack:poteto-agent`, `pstack:poteto-agent-{swe,opus,sonnet,codex,terra}`, `pstack:comment-sicko`, and `pstack:panel-{swe,opus,sonnet,codex,terra}`.
 
 SessionStart injects `PSTACK_ROUTE=/pstack:poteto-mode`.
 

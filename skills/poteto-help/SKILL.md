@@ -84,6 +84,7 @@ The default answer is `/pstack:poteto-mode`, which runs most of the others when 
 | Turn their own working habits into a personal mode skill | [`/pstack:automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/pstack:reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/pstack:correct`](../correct/SKILL.md) |
+| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`/pstack:no-prose`](../no-prose/SKILL.md) |
 | Drive a web, IDE, or Electron UI locally with browser or CDP harnesses | [`/pstack:control-ui`](../control-ui/SKILL.md) |
 | Drive a CLI or TUI locally with tmux, PTY, or profiling harnesses | [`/pstack:control-cli`](../control-cli/SKILL.md) |
 | Clean AI-generated code style | [`/pstack:deslop`](../deslop/SKILL.md) |
@@ -108,6 +109,7 @@ Close calls:
 - `/pstack:interrogate` reviews the diff. `/pstack:blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/pstack:recall` rebuilds context from this conversation, named exports, and the shared record. Unavailable history remains a gap. Resuming one specific chat or branch is the Session pickup playbook.
 - `/pstack:figure-it-out` designs one rigorous run, including a standing program of many PRs. The Autonomous run playbook drives one task to a finish condition.
+- `/pstack:correct` starts from recurring agent mistakes and encodes fixes. `/pstack:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 Port boundaries:
 
