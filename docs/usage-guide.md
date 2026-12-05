@@ -66,9 +66,11 @@ Shipping, Autopilot-full, and Autopilot-stack are cut from this port. Scheduled 
 
 [`/pstack:correct`](../skills/correct/SKILL.md) requires at least two real occurrences of a mistake. It prefers architecture, then types, lint or CI, behavioral tests, and documentation last. Each new check must reject a historical bad form. Human review is not a substitute for enforcement.
 
+[`/pstack:no-prose`](../skills/no-prose/SKILL.md) audits agent-facing markdown already in the repo (`AGENTS.md`, `CLAUDE.md`, `.devin/rules/**`, `.devin/skills/**`, and specs you name). It encodes claims a check can enforce, deletes claims the code already enforces, and runs a 3-arm blinded ablation on whatever prose survives. It runs only when you type `/pstack:no-prose`. `/pstack:correct` starts from repeated mistakes. `/pstack:no-prose` starts from the docs and deletes text that misses the prune bar.
+
 [`/pstack:reflect`](../skills/reflect/SKILL.md) reads the transcript itself, keeps only lessons that would change a future agent's work, and waits for approval before editing. [`/pstack:automate-me`](../skills/automate-me/SKILL.md) drafts a personal workflow from available history. Start with the failures you observe rather than adding skills without a task for them.
 
-Fix a misbehaving skill in its own PR. The [Eval playbook](../skills/poteto-mode/playbooks/eval.md) tests variants on the same task without telling candidates they are being evaluated. Inspect every output and question the rubric when the verdict conflicts with evidence.
+Fix a misbehaving skill in its own PR. The [Eval playbook](../skills/poteto-mode/playbooks/eval.md) sizes the design to the change, freezes the variants, checks, and promote bar before any run, and pairs the variant with a control arm. A negative-control task covers over-triggering. Multi-part edits get an ablation. Deterministic checks run before a judge. Pairwise judging swaps A/B order and checks verbosity bias. Run at least two trials when noise could flip the call. The recommendation is promote, trim, or reject. Candidates still do not learn they are being evaluated. Inspect every output and question the rubric when the verdict conflicts with evidence.
 
 The help skill's [prompting reference](../skills/poteto-help/references/prompting.md) and [recipes](../skills/poteto-help/references/recipes.md) provide prompts and short steering messages.
 

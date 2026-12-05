@@ -61,7 +61,7 @@ test('interleaved run documentation assigns boundaries and supersedes history', 
 });
 
 test('portable skills retain user activation and numeric principle model activation', () => {
-  for (const name of ['statechart', 'correct', 'benchmark-checklist', 'ketchup', 'in-your-own-words', 'sharpen', 'reframe', 'create-formal-verification-skill', 'maintain-formal-verification-skill', 'control-ui', 'control-cli']) {
+  for (const name of ['statechart', 'correct', 'benchmark-checklist', 'ketchup', 'in-your-own-words', 'sharpen', 'reframe', 'no-prose', 'create-formal-verification-skill', 'maintain-formal-verification-skill', 'control-ui', 'control-cli']) {
     const text = read(`skills/${name}/SKILL.md`);
     assert.match(text, new RegExp(`^name: ${name}$`, 'm'));
     assert.match(text, /triggers:\n  - user/);
@@ -156,7 +156,7 @@ test('0.15.42 port keeps a short why, one how pass, and traced playbooks', () =>
 test('plugin manifest is local-only and current release', () => {
   const manifest = JSON.parse(read('.devin-plugin/plugin.json'));
   assert.deepEqual(manifest.platforms, ['local']);
-  assert.equal(manifest.version, '0.14.0');
+  assert.equal(manifest.version, '0.15.0');
 });
 
 test('0.14.0 port ships Lean 4 statechart without dropping TLA+', () => {
@@ -183,6 +183,34 @@ test('0.14.0 port ships Lean 4 statechart without dropping TLA+', () => {
   assert.match(read('docs/release-notes.md'), /0\.14\.0/);
 });
 
+test('0.15.0 port ships user-only no-prose and a sized eval', () => {
+  const skill = read('skills/no-prose/SKILL.md');
+  assert.match(skill, /^name: no-prose$/m);
+  assert.match(skill, /triggers:\n  - user/);
+  assert.match(skill, /\/pstack:no-prose/);
+  assert.match(skill, /principle-encode-lessons-in-structure/);
+  assert.match(skill, /Condition A/);
+  assert.match(skill, /Condition C/);
+  assert.match(skill, /pre-registered prune rule/i);
+  assert.match(skill, /agent-transcripts/);
+  assert.match(skill, /devin --export/);
+  assert.match(skill, /Gemini/);
+  assert.match(skill, /\.devin\/rules/);
+  assert.doesNotMatch(skill, /disable-model-invocation/);
+  assert.doesNotMatch(skill, /claude-opus/);
+  const evalPlaybook = read('skills/poteto-mode/playbooks/eval.md');
+  for (const pattern of [/Scale the design to the change/, /negative-control/, /ablation/, /k >= 2/, /swap A\/B order/, /verbosity bias/, /promote, trim, or reject/, /pstack:panel-opus/, /pstack:panel-swe/, /Do not add a Gemini seat/, /agent-transcripts/, /devin --export/, /mark the file-open audit unsupported/]) assert.match(evalPlaybook, pattern);
+  assert.doesNotMatch(evalPlaybook, /claude-opus|gemini-4/);
+  assert.match(read('skills/poteto-help/SKILL.md'), /\/pstack:no-prose/);
+  assert.match(read('skills/poteto-help/SKILL.md'), /\/pstack:correct` starts from recurring agent mistakes/);
+  assert.match(read('skills/poteto-help/references/recipes.md'), /\/pstack:no-prose/);
+  assert.match(read('skills/poteto-help/references/recipes.md'), /\/pstack:reframe/);
+  assert.match(read('README.md'), /\/pstack:no-prose/);
+  assert.match(read('docs/usage-guide.md'), /\/pstack:no-prose/);
+  assert.match(read('docs/release-notes.md'), /0\.15\.0/);
+  assert.match(read('docs/release-notes.md'), /45 public skills/);
+});
+
 test('0.13.0 port ships user-only reframe', () => {
   const reframe = read('skills/reframe/SKILL.md');
   assert.match(reframe, /^name: reframe$/m);
@@ -200,7 +228,7 @@ test('0.13.0 port ships user-only reframe', () => {
   assert.match(read('skills/poteto-help/references/recipes.md'), /\/pstack:reframe/);
   assert.match(read('README.md'), /\/pstack:reframe/);
   assert.match(read('docs/usage-guide.md'), /\/pstack:reframe/);
-  assert.match(read('docs/release-notes.md'), /44 public skills/);
+  assert.match(read('docs/release-notes.md'), /45 public skills/);
 });
 
 test('0.12.0 port ships control adapters and babysit watch-pr wiring', () => {

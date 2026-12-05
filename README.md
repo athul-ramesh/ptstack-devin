@@ -22,6 +22,12 @@ The 0.2.0 release was verified against Devin CLI 3000.11.3 (9c803229faa4), local
 
 Avoid installing two copies with the same plugin name. Devin may source-qualify inventory names while loading skills from an older copy; verify the path returned by the skill tool.
 
+## Using 0.15.0
+
+Invoke [`/pstack:no-prose`](skills/no-prose/SKILL.md) to cut agent-facing markdown that restates the code. It inventories `AGENTS.md`, Devin rules, and skills, turns enforceable claims into types, lints, or tests, and deletes the prose those checks replace. Text that survives is kept only when a pre-registered blinded ablation says the larger set is worth it. The eval uses a control arm, a negative-control task when the edit could over-trigger, and an ablation for multi-part edits. Deterministic checks run before any judge. The judge is a shipped cross-judge profile (`pstack:panel-opus` or `pstack:panel-swe`), not a new Gemini seat. Devin has no `agent-transcripts/` directory, so contamination is audited from this conversation or a `devin --export` jsonl you name, and is marked unsupported otherwise. It runs only when you type `/pstack:no-prose`.
+
+This release ports upstream pstack 0.15.51 (`aa9d1df`). See the [0.15.51 port audit](docs/pstack-0.15.51-port-audit.md).
+
 ## Using 0.14.0
 
 `/pstack:statechart` now also accepts `FILE.lean THEOREM`. It writes a lemma dependency chart, a proof tree, and an audit report for Lean `v4.34.1`. `--view` supplies plain-English labels. `--tactics` puts raw tactic lines back in the proof tree. A missing `lean` or `lake` stops with that requirement and does not install until you allow it. A `.tla` run is unchanged and does not need Lean. See the [0.15.49 port audit](docs/pstack-0.15.49-port-audit.md).

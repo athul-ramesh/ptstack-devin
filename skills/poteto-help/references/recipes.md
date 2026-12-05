@@ -33,6 +33,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 ## Review and ship
 
 - `/pstack:interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the Dropped list too.
+- `/pstack:no-prose <dir or repo>` audits agent-facing markdown, encodes enforceable rules in code and lints, and prunes the rest by blinded ablation.
 - `/pstack:create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` After merges or refactors in that code: `/pstack:maintain-formal-verification-skill`.
 - `/pstack:swarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/pstack:poteto-mode open the pr. small ordered commits, evidence in the description.`
@@ -71,6 +72,14 @@ The agent names what a top professional would do that you didn't ask for, the ra
 ```
 
 The agent lists the problems a vague description could be, then teaches the expert words for the most likely one, including words from neighboring fields, and checks every link. It rewrites your description and does not do the task. Send the rewrite, or run `/pstack:sharpen` on it.
+
+## Prune agent-facing prose
+
+```text
+/pstack:no-prose <dir or repo>
+```
+
+The agent inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, and deletes the rest. Surviving prose is kept only when a pre-registered blinded ablation says so. `/pstack:correct` starts from mistakes agents repeat. `/pstack:no-prose` starts from the prose already in the repo.
 
 - `/pstack:statechart check <model.tla> and give me Mermaid text to paste into Obsidian, plus an SVG.`
 - `/pstack:statechart FILE.lean THEOREM and give me the lemma chart, the proof tree, and the audit report. Do not install Lean unless I agree.`
