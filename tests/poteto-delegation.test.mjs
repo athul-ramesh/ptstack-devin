@@ -112,12 +112,12 @@ describe("poteto delegation contract", () => {
 
   it("preserves every model-pinned profile frontmatter value", () => {
     const pins = {
-      "panel-codex": "gpt-6-1-sol-medium",
-      "panel-opus": "gpt-6-1-sol-medium",
+      "panel-codex": "gpt-6-2-sol-medium",
+      "panel-opus": "gpt-6-2-sol-medium",
       "panel-sonnet": "glm-5-3-flash-high",
       "panel-swe": "swe",
       "panel-terra": "gpt-6-1-terra-medium",
-      "poteto-agent": "gpt-6-1-sol-medium",
+      "poteto-agent": "gpt-6-2-sol-medium",
     };
 
     for (const [profile, pin] of Object.entries(pins)) {
@@ -134,11 +134,11 @@ describe("poteto delegation contract", () => {
       "utf8",
     );
     const profiles = {
-      "poteto-agent": "gpt-6-1-sol-medium",
-      "poteto-agent-opus": "gpt-6-1-sol-medium",
+      "poteto-agent": "gpt-6-2-sol-medium",
+      "poteto-agent-opus": "gpt-6-2-sol-medium",
       "poteto-agent-sonnet": "glm-5-3-flash-high",
       "poteto-agent-swe": "swe",
-      "poteto-agent-codex": "gpt-6-1-sol-medium",
+      "poteto-agent-codex": "gpt-6-2-sol-medium",
       "poteto-agent-terra": "gpt-6-1-terra-medium",
     };
     for (const [profile, pin] of Object.entries(profiles)) {
@@ -150,7 +150,7 @@ describe("poteto delegation contract", () => {
   });
 
   it("keeps implementation defaults on legacy-equivalent model pins", () => {
-    const roles = new Map(buildRoleConfigs(new Set(["gpt-6-1-sol-medium", "swe", "glm-5-3-flash-high"])).map((row) => [row.role, row]));
+    const roles = new Map(buildRoleConfigs(new Set(["gpt-6-2-sol-medium", "swe", "glm-5-3-flash-high"])).map((row) => [row.role, row]));
     for (const [role, alias] of [["feature, refactoring", "opus"], ["bug-fix", "opus"], ["perf-issue", "opus"], ["hillclimb", "opus"]]) {
       const implementationPath = join(repoRoot, "agents", `poteto-agent-${alias}`, "AGENT.md");
       const panelPath = join(repoRoot, "agents", `panel-${alias}`, "AGENT.md");

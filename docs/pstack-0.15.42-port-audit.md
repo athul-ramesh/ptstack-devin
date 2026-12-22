@@ -27,7 +27,7 @@ Checked [Devin CLI models](https://docs.devin.ai/cli/models), [Desktop models](h
 
 The CLI documents short aliases `opus`, `sonnet`, `swe`, `codex`, and `gemini`. A profile `model:` field takes an alias or an id the account allows. Desktop pricing names Claude Fable 5.2 with Low, Medium, High, XHigh, Max, and Fast Mode, and it names Gemini 4 Argon. It does not publish `claude-fable-5-2-max`, `claude-opus-5-5-xhigh`, `claude-opus-5-5-high-fast`, or `gemini-4-carbon-high`. The CLI page does not list `fable` as a short alias. Opus 5.5 is not named.
 
-Shipped pins stay `gpt-6-1-sol-medium` (`opus` and `codex`), `glm-5-3-flash-high` (`sonnet`), and `swe`. No new profile was added.
+Shipped pins stay `gpt-6-2-sol-medium` (`opus` and `codex`), `glm-5-3-flash-high` (`sonnet`), and `swe`. No new profile was added.
 
 Role routing that maps onto those pins:
 

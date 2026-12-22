@@ -27,7 +27,7 @@ Checked [Devin CLI models](https://docs.devin.ai/cli/models), [Desktop models](h
 
 The CLI still documents short aliases `opus`, `sonnet`, `swe`, `codex`, and `gemini`. Desktop pricing names Claude Fable 5.2 with Low, Medium, High, XHigh, Max, and Fast Mode. It does not publish `claude-opus-5-5-xhigh-fast`, `claude-fable-5-2-high`, or `gemini-4-carbon-high`. The CLI page does not list `fable`. Opus 5.5 is not named. `run_subagent` takes a profile, not a model or an effort.
 
-Shipped pins stay `gpt-6-1-sol-medium`, `glm-5-3-flash-high`, and `swe`. No new profile was added.
+Shipped pins stay `gpt-6-2-sol-medium`, `glm-5-3-flash-high`, and `swe`. No new profile was added.
 
 - Code, prose, and judgment stay on the existing `opus` profiles. There is no second pin for xhigh-fast versus high-fast.
 - Swarm workers stay `pstack:panel-sonnet`.

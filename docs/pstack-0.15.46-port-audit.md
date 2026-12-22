@@ -16,7 +16,7 @@ Audited on 2026-11-22 on branch `port/pstack-0.15.46-statechart-wt` (base `77050
 | --- | --- |
 | `kill.ts`, `janitor.ts`, CRLF `splitLines`, JVM UTF-8 encodings, `windowsHide`, Node janitor | **Adapted.** Matches upstream #1292 under `skills/statechart/scripts/`. Devin `SKILL.md` keeps `triggers: user`, skill-dir resolution, `exec`, mise ask-before-install, and Mermaid/Obsidian notes; adds the upstream native-Windows Node invocation sentence. |
 | Windows CRLF tests in `cli.test.ts` and `messages.test.ts` | **Adapted.** |
-| Neon / `gemini-4-neon-*` panel pins (#1283, #1284) | **Skipped.** This plugin has no Gemini panel seat. Shipped pins stay `gpt-6-1-sol-medium`, `glm-5-3-flash-high`, `swe`, and `gpt-6-1-terra-medium`. `devin models` may list `gemini-4-neon-*`; inventing a new Neon seat is out of scope for this selective port. |
+| Neon / `gemini-4-neon-*` panel pins (#1283, #1284) | **Skipped.** This plugin has no Gemini panel seat. Shipped pins stay `gpt-6-2-sol-medium`, `glm-5-3-flash-high`, `swe`, and `gpt-6-1-terra-medium`. `devin models` may list `gemini-4-neon-*`; inventing a new Neon seat is out of scope for this selective port. |
 
 ## Checks
 

@@ -17,7 +17,7 @@ import {
 const LIST_FOUR = `
 Claude Opus 5 (claude-opus-5)
   aliases: opus
-  model_uid: gpt-6-1-sol-medium
+  model_uid: gpt-6-2-sol-medium
 SWE-1.7 Lightning (swe-1.7-lightning)
   aliases: swe
   model_uid: swe
@@ -26,7 +26,7 @@ Claude Sonnet 5 (claude-sonnet-5)
   model_uid: glm-5-3-flash-high
 GPT-5.3-Codex (gpt-5.3-codex)
   aliases: codex
-  model_uid: gpt-6-1-sol-medium
+  model_uid: gpt-6-2-sol-medium
 `;
 
 const LIST_SWE = `
@@ -57,7 +57,7 @@ describe("pstack models sheet", () => {
       "codex",
       "glm-5-3-flash-high",
       "gpt-5.3-codex",
-      "gpt-6-1-sol-medium",
+      "gpt-6-2-sol-medium",
       "opus",
       "sonnet",
       "swe",
@@ -234,7 +234,7 @@ describe("pstack models sheet", () => {
     const ids = parseDevinModelsList(ownerJson());
     assert.equal(ids.has("opus"), false);
     assert.equal(ids.has("sonnet"), false);
-    assert.equal(ids.has("gpt-6-1-sol-medium"), true);
+    assert.equal(ids.has("gpt-6-2-sol-medium"), true);
     assert.equal(ids.has("glm-5-3-flash-high"), true);
     assert.equal(ids.has("swe"), true);
     assert.equal(ids.has("claude-opus-5-5"), true);
@@ -255,14 +255,14 @@ describe("pstack models sheet", () => {
   });
 
   it("names an unavailable model pin and leaves the sheet unchanged", () => {
-    const families = OWNER_CATALOG.families.filter((family) => family.family_uid !== "gpt-6-1-sol");
+    const families = OWNER_CATALOG.families.filter((family) => family.family_uid !== "gpt-6-2-sol");
     const out = join(mkdtempSync(join(tmpdir(), "pstack-models-")), "sheet.md");
     const content = "bug-fix: pstack:poteto-agent-opus\n";
     writeFileSync(out, content);
     assert.throws(
       () => writeFromModelsList(JSON.stringify({ families }), { out }),
       (error) => {
-        assert.match(error.message, /model pin gpt-6-1-sol-medium for pstack:poteto-agent-opus is unavailable/);
+        assert.match(error.message, /model pin gpt-6-2-sol-medium for pstack:poteto-agent-opus is unavailable/);
         assert.doesNotMatch(error.message, /unregistered profile/);
         assert.doesNotMatch(error.message, /alias opus is unavailable/);
         return true;
@@ -325,7 +325,7 @@ describe("pstack models sheet", () => {
     writeFileSync(out, content);
     assert.throws(
       () => writeFromModelsList(text, { out }),
-      /model pin gpt-6-1-sol-medium for pstack:poteto-agent-opus is unavailable/,
+      /model pin gpt-6-2-sol-medium for pstack:poteto-agent-opus is unavailable/,
     );
     assert.equal(readFileSync(out, "utf8"), content);
   });
@@ -363,11 +363,11 @@ const OWNER_CATALOG = {
       variants: [{ model_uid: "claude-sonnet-5-5-medium" }],
     },
     {
-      family_label: "GPT-6.1 Sol",
-      family_uid: "gpt-6-1-sol",
-      slug: "gpt-6-1-sol",
+      family_label: "GPT-6.2 Sol",
+      family_uid: "gpt-6-2-sol",
+      slug: "gpt-6-2-sol",
       aliases: [],
-      variants: [{ model_uid: "gpt-6-1-sol-medium" }],
+      variants: [{ model_uid: "gpt-6-2-sol-medium" }],
     },
     {
       family_label: "GLM 5.3 Flash",

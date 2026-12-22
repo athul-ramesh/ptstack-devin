@@ -111,10 +111,10 @@ test('fresh-worker and swarm evidence contracts preserve bounded recovery and ow
 });
 
 test('all implementation and panel pins remain matched', () => {
-  for (const [alias, pin] of Object.entries({ codex: 'gpt-6-1-sol-medium', opus: 'gpt-6-1-sol-medium', sonnet: 'glm-5-3-flash-high', swe: 'swe', terra: 'gpt-6-1-terra-medium' })) {
+  for (const [alias, pin] of Object.entries({ codex: 'gpt-6-2-sol-medium', opus: 'gpt-6-2-sol-medium', sonnet: 'glm-5-3-flash-high', swe: 'swe', terra: 'gpt-6-1-terra-medium' })) {
     for (const prefix of ['panel', 'poteto-agent']) assert.match(read(`agents/${prefix}-${alias}/AGENT.md`), new RegExp(`^model: ${pin}$`, 'm'));
   }
-  assert.match(read('agents/poteto-agent/AGENT.md'), /^model: gpt-6-1-sol-medium$/m);
+  assert.match(read('agents/poteto-agent/AGENT.md'), /^model: gpt-6-2-sol-medium$/m);
 });
 
 test('0.15.25 port keeps ketchup fallback and reasoning-style principles', () => {
