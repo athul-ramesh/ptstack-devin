@@ -62,6 +62,9 @@ The default answer is `/pstack:poteto-mode`, which runs most of the others when 
 | Catch up on their own recent work on a topic | [`/pstack:recall`](../recall/SKILL.md) |
 | Know what a small diff could break outside itself | [`/pstack:blast-radius`](../blast-radius/SKILL.md) |
 | Settle types and module shape before code that crosses a function boundary | [`/pstack:architect`](../architect/SKILL.md) |
+| Write durable design principles from this repo's commits and PR reviews, then stop for approval | [`/pstack:design-principles`](../design-principles/SKILL.md) |
+| Set one measurable target for the whole project and one per core subsystem, with a runnable baseline | [`/pstack:project-goals`](../project-goals/SKILL.md) |
+| Decide whether to build a new ask by checking principles, goals, and a measured spike | [`/pstack:empirical-research`](../empirical-research/SKILL.md) |
 | Get several attempts at one brief, merged into the best one | [`/pstack:arena`](../arena/SKILL.md) |
 | Run parallel checks over slices, or race workers, with local isolated workspaces | [`/pstack:swarm`](../swarm/SKILL.md) |
 | Have several models try to break a diff, keeping only findings a run proves | [`/pstack:interrogate`](../interrogate/SKILL.md) |
@@ -110,6 +113,7 @@ Close calls:
 - `/pstack:recall` rebuilds context from this conversation, named exports, and the shared record. Unavailable history remains a gap. Resuming one specific chat or branch is the Session pickup playbook.
 - `/pstack:figure-it-out` designs one rigorous run, including a standing program of many PRs. The Autonomous run playbook drives one task to a finish condition.
 - `/pstack:correct` starts from recurring agent mistakes and encodes fixes. `/pstack:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
+- `/pstack:design-principles` writes this project's decision principles from its own history. `/pstack:automate-me` writes a personal working-style skill. `/pstack:project-goals` sets the scorecard. `/pstack:empirical-research` uses those two project files to accept or reject a new ask.
 
 Port boundaries:
 
@@ -154,6 +158,7 @@ For a run that drifts, [`references/prompting.md`](references/prompting.md) has 
 ## Make pstack my own
 
 - [`/pstack:automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `/pstack:poteto-mode`.
+- [`/pstack:design-principles`](../design-principles/SKILL.md), [`/pstack:project-goals`](../project-goals/SKILL.md), and [`/pstack:empirical-research`](../empirical-research/SKILL.md) write and use project skills under `.devin/skills/` in the consuming repo. They are not official pstack.
 - [`/pstack:reflect`](../reflect/SKILL.md) after a session turns its lessons into skill edits the user approves.
 - `/pstack:poteto-mode write a skill for <workflow>` runs the authoring playbook. The eval playbook tests a skill change blind.
 - Fix a misbehaving skill in its own PR, not inside the feature work where it went wrong.

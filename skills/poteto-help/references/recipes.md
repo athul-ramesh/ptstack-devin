@@ -23,6 +23,10 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 
 ## Design and plan
 
+- `/pstack:design-principles` reads this repo's recent commits and PR reviews, drafts five durable principles with the commits that prove each one, and stops for approval before writing `.devin/skills/design-principles/SKILL.md`.
+- `/pstack:project-goals` maps the project, proposes one number for the whole project and one per core subsystem, runs today's baseline, and stops for a yes before writing `.devin/skills/project-goals/`.
+- `/pstack:empirical-research should we add <ask>?` checks the project principles and goals, runs the smallest measured spike, and returns yes with proof or no with the failed gate.
+
 - `/pstack:poteto-mode prototype a few options for <feature>. show runnable probes and, with /pstack:control-ui when the surface is web, captures for me to compare.`
 - `/pstack:poteto-mode we need <feature>. /pstack:architect it first, and answer open questions with prototypes. let me review before proceeding.`
 - `/pstack:poteto-mode write a tutorial for how i would use <new package> first. then /pstack:teach me why it beats the current one.`

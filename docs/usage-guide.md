@@ -32,6 +32,8 @@ Use [`/pstack:ketchup`](../skills/ketchup/SKILL.md) after stepping away from thi
 
 ## Settle the design before the plan
 
+[`/pstack:design-principles`](../skills/design-principles/SKILL.md) drafts five durable principles from the last 100 commits and available PR reviews. Each principle cites real commits. The skill stops for approval before it writes `.devin/skills/design-principles/SKILL.md`. [`/pstack:project-goals`](../skills/project-goals/SKILL.md) maps the project, proposes one measurable target for the whole project and one per core subsystem, runs today's baseline, and stops for a yes before it writes `.devin/skills/project-goals/`. [`/pstack:empirical-research`](../skills/empirical-research/SKILL.md) checks a new ask against those two project files and a measured spike. It returns yes with proof or no with the failed gate. These three skills are not official pstack.
+
 [`/pstack:architect`](../skills/architect/SKILL.md) traces every system the change touches, sketches two shapes, and picks the one with one owner per piece of state. A large or contested design runs [`/pstack:arena`](../skills/arena/SKILL.md) instead of sketching alone. If the same workaround keeps coming back, redesign instead of patching.
 
 Use the [Prototype playbook](../skills/poteto-mode/playbooks/prototype.md) to answer open questions with executable probes. UI captures require an available adapter. For a new package, write a usage tutorial first and work back to the API. [`/pstack:arena`](../skills/arena/SKILL.md) compares attempts at one brief; [`/pstack:swarm`](../skills/swarm/SKILL.md) covers independent slices or declared races.
