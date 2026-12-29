@@ -22,6 +22,10 @@ The 0.2.0 release was verified against Devin CLI 3000.11.3 (9c803229faa4), local
 
 Avoid installing two copies with the same plugin name. Devin may source-qualify inventory names while loading skills from an older copy; verify the path returned by the skill tool.
 
+## Using 0.16.0
+
+This release adds three explicit-user skills that are not an upstream pstack port. [`/pstack:design-principles`](skills/design-principles/SKILL.md) drafts durable principles from this repo's commits and PR reviews and waits for approval before writing `.devin/skills/design-principles/SKILL.md`. [`/pstack:project-goals`](skills/project-goals/SKILL.md) proposes one measurable target for the whole project and one per core subsystem, runs today's baseline, and waits for a yes before writing `.devin/skills/project-goals/`. [`/pstack:empirical-research`](skills/empirical-research/SKILL.md) checks a new ask against those project files and a measured spike, then returns yes with proof or no with the failed gate. Concept from [Lauren Tan's 28 Dec 2026 post](https://x.com/poteto/status/2137630422595231887). Structure informed by [@Av1dlive's community blueprint](https://x.com/Av1dlive/status/2137654159109431348). See the [community skills audit](docs/community-3-skills-audit.md).
+
 ## Using 0.15.0
 
 Invoke [`/pstack:no-prose`](skills/no-prose/SKILL.md) to cut agent-facing markdown that restates the code. It inventories `AGENTS.md`, Devin rules, and skills, turns enforceable claims into types, lints, or tests, and deletes the prose those checks replace. Text that survives is kept only when a pre-registered blinded ablation says the larger set is worth it. The eval uses a control arm, a negative-control task when the edit could over-trigger, and an ablation for multi-part edits. Deterministic checks run before any judge. The judge is a shipped cross-judge profile (`pstack:panel-opus` or `pstack:panel-swe`), not a new Gemini seat. Devin has no `agent-transcripts/` directory, so contamination is audited from this conversation or a `devin --export` jsonl you name, and is marked unsupported otherwise. It runs only when you type `/pstack:no-prose`.

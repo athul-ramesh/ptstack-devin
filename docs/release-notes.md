@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.16.0
+
+- Add explicit-user `/pstack:design-principles`, `/pstack:project-goals`, and `/pstack:empirical-research`. They write project skills under `.devin/skills/` in the consuming repo. Principles and goals stop for approval before locking files. Empirical research returns yes with proof or no with the failed gate, and writes lessons back only after approval. These skills are not an upstream pstack port. Concept from Lauren Tan's 28 Dec 2026 post. Structure informed by @Av1dlive's unlicensed community blueprint. Original wording. Native activation remains untested. See the [audit](community-3-skills-audit.md).
+
 ## 0.15.0
 
 - Add explicit-user `/pstack:no-prose`. It audits agent-facing prose, encodes enforceable claims as types, lints, or tests, and prunes survivors with a pre-registered blinded ablation. The Eval playbook now sizes the design to the change, freezes rules before the run, and ends in promote, trim, or reject. Devin has no `agent-transcripts/` directory, so the file-open audit uses this conversation or a named `devin --export` jsonl and is otherwise unsupported. The judge stays on the shipped cross-judge pool. No Gemini seat. Native activation remains untested. See the [port audit](pstack-0.15.51-port-audit.md).
@@ -71,7 +75,7 @@ Plugin 0.2.0 was verified on local Devin CLI 3000.11.3 (9c803229faa4). Earlier 3
 
 ## Shipped
 
-45 public skills under `/pstack:<name>`. 24 `principle-*` leaves, model-triggered. 19 poteto-mode playbooks. Profiles `pstack:poteto-agent`, `pstack:poteto-agent-{swe,opus,sonnet,codex,terra}`, `pstack:comment-sicko`, and `pstack:panel-{swe,opus,sonnet,codex,terra}`.
+48 public skills under `/pstack:<name>`. 24 `principle-*` leaves, model-triggered. 19 poteto-mode playbooks. Profiles `pstack:poteto-agent`, `pstack:poteto-agent-{swe,opus,sonnet,codex,terra}`, `pstack:comment-sicko`, and `pstack:panel-{swe,opus,sonnet,codex,terra}`.
 
 SessionStart injects `PSTACK_ROUTE=/pstack:poteto-mode`.
 

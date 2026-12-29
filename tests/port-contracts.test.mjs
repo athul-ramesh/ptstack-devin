@@ -61,7 +61,7 @@ test('interleaved run documentation assigns boundaries and supersedes history', 
 });
 
 test('portable skills retain user activation and numeric principle model activation', () => {
-  for (const name of ['statechart', 'correct', 'benchmark-checklist', 'ketchup', 'in-your-own-words', 'sharpen', 'reframe', 'no-prose', 'create-formal-verification-skill', 'maintain-formal-verification-skill', 'control-ui', 'control-cli']) {
+  for (const name of ['statechart', 'correct', 'benchmark-checklist', 'ketchup', 'in-your-own-words', 'sharpen', 'reframe', 'no-prose', 'create-formal-verification-skill', 'maintain-formal-verification-skill', 'control-ui', 'control-cli', 'design-principles', 'project-goals', 'empirical-research']) {
     const text = read(`skills/${name}/SKILL.md`);
     assert.match(text, new RegExp(`^name: ${name}$`, 'm'));
     assert.match(text, /triggers:\n  - user/);
@@ -156,7 +156,7 @@ test('0.15.42 port keeps a short why, one how pass, and traced playbooks', () =>
 test('plugin manifest is local-only and current release', () => {
   const manifest = JSON.parse(read('.devin-plugin/plugin.json'));
   assert.deepEqual(manifest.platforms, ['local']);
-  assert.equal(manifest.version, '0.15.0');
+  assert.equal(manifest.version, '0.16.0');
 });
 
 test('0.14.0 port ships Lean 4 statechart without dropping TLA+', () => {
@@ -181,6 +181,48 @@ test('0.14.0 port ships Lean 4 statechart without dropping TLA+', () => {
   assert.match(read('README.md'), /\/pstack:statechart/);
   assert.match(read('docs/usage-guide.md'), /Lean 4/);
   assert.match(read('docs/release-notes.md'), /0\.14\.0/);
+});
+
+test('0.16.0 ships community design-principles, project-goals, and empirical-research', () => {
+  for (const name of ['design-principles', 'project-goals', 'empirical-research']) {
+    const text = read(`skills/${name}/SKILL.md`);
+    assert.match(text, new RegExp(`^name: ${name}$`, 'm'));
+    assert.match(text, /triggers:\n  - user/);
+    assert.match(text, new RegExp(`/pstack:${name}`));
+    assert.match(text, /x\.com\/poteto\/status\/2137630422595231887/);
+    assert.match(text, /x\.com\/Av1dlive\/status\/2137654159109431348/);
+    assert.match(text, /Not official pstack/);
+    assert.doesNotMatch(text, /disable-model-invocation/);
+    assert.doesNotMatch(text, /\.cursor/);
+  }
+  const principles = read('skills/design-principles/SKILL.md');
+  assert.match(principles, /last 100 commits/);
+  assert.match(principles, /never|Do not invent a commit/);
+  assert.match(principles, /Approval gate/);
+  assert.match(principles, /\.devin\/skills\/design-principles\/SKILL\.md/);
+  assert.match(principles, /five of five|five past merged/);
+  const goals = read('skills/project-goals/SKILL.md');
+  assert.match(goals, /faster or cleaner/);
+  assert.match(goals, /Approval gate/);
+  assert.match(goals, /\.devin\/skills\/project-goals\/SKILL\.md/);
+  assert.match(goals, /principle-explain-the-number/);
+  assert.match(goals, /benchmark-checklist/);
+  const research = read('skills/empirical-research/SKILL.md');
+  assert.match(research, /Three gates/);
+  assert.match(research, /design-principles\/SKILL\.md/);
+  assert.match(research, /project-goals\/SKILL\.md/);
+  assert.match(research, /five of five/);
+  assert.match(research, /principle-prove-it-works/);
+  assert.match(read('skills/poteto-help/SKILL.md'), /\/pstack:design-principles/);
+  assert.match(read('skills/poteto-help/SKILL.md'), /\/pstack:project-goals/);
+  assert.match(read('skills/poteto-help/SKILL.md'), /\/pstack:empirical-research/);
+  assert.match(read('skills/poteto-help/references/recipes.md'), /\/pstack:design-principles/);
+  assert.match(read('skills/poteto-help/references/recipes.md'), /\/pstack:project-goals/);
+  assert.match(read('skills/poteto-help/references/recipes.md'), /\/pstack:empirical-research/);
+  assert.match(read('README.md'), /\/pstack:design-principles/);
+  assert.match(read('docs/usage-guide.md'), /\/pstack:empirical-research/);
+  assert.match(read('docs/release-notes.md'), /0\.16\.0/);
+  assert.match(read('docs/release-notes.md'), /48 public skills/);
 });
 
 test('0.15.0 port ships user-only no-prose and a sized eval', () => {
@@ -208,7 +250,7 @@ test('0.15.0 port ships user-only no-prose and a sized eval', () => {
   assert.match(read('README.md'), /\/pstack:no-prose/);
   assert.match(read('docs/usage-guide.md'), /\/pstack:no-prose/);
   assert.match(read('docs/release-notes.md'), /0\.15\.0/);
-  assert.match(read('docs/release-notes.md'), /45 public skills/);
+  assert.match(read('docs/release-notes.md'), /48 public skills/);
 });
 
 test('0.13.0 port ships user-only reframe', () => {
@@ -228,7 +270,7 @@ test('0.13.0 port ships user-only reframe', () => {
   assert.match(read('skills/poteto-help/references/recipes.md'), /\/pstack:reframe/);
   assert.match(read('README.md'), /\/pstack:reframe/);
   assert.match(read('docs/usage-guide.md'), /\/pstack:reframe/);
-  assert.match(read('docs/release-notes.md'), /45 public skills/);
+  assert.match(read('docs/release-notes.md'), /48 public skills/);
 });
 
 test('0.12.0 port ships control adapters and babysit watch-pr wiring', () => {
